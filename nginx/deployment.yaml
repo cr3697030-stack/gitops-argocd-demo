@@ -8,13 +8,13 @@ spec:
   selector:
     matchLabels:
       app: nginx
-template:
-   metadata:
-     labels:
+  template:
+    metadata:
+      labels:
         app: nginx
-spec:
-   containers:
-    - name: nginx
-      image: nginx:latest
-      ports:
-        - containerport: 80
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
