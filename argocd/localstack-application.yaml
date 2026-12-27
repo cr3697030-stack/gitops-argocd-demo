@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: localstack-gitops
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/cr3697030-stack/gitops-argocd-demo.git
+    targetRevision: main
+    path: localstack
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops-demo
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
