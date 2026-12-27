@@ -29,6 +29,7 @@ def index():
       body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; }
       main { max-width: 800px; margin: 40px auto; padding: 0 20px; }
       h1 { margin-bottom: 8px; }
+      #mode { color: #86efac; margin-bottom: 12px; }
       #messages { height: 440px; overflow-y: auto; border: 1px solid #334155; border-radius: 10px; padding: 16px; background: #1e293b; }
       .message { margin: 12px 0; padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; }
       .user { background: #0369a1; }
@@ -41,6 +42,7 @@ def index():
   <body>
     <main>
       <h1>Amazon Bedrock Chat</h1>
+      <div id="mode">LocalStack demo preview</div>
       <div id="messages"></div>
       <form id="chat">
         <input id="prompt" placeholder="Ask Bedrock..." autocomplete="off" required>
@@ -125,10 +127,12 @@ def chat():
         app.logger.exception("Bedrock invocation failed")
         if "not yet implemented" in str(error).lower():
             return jsonify(
-                response="LocalStack mode: model inference is not implemented. "
-                         "The website, API, and Bedrock connection are working, "
-                         "but a real model response requires AWS Bedrock credentials "
-                         "and a supported model."
+                response=(
+                    "LocalStack model preview\n"
+                    f"Input: {prompt}\n"
+                    "Status: Bedrock Runtime connected, but real model inference "
+                    "is not implemented by this LocalStack edition."
+                )
             )
         return jsonify(error=str(error)), 502
 
