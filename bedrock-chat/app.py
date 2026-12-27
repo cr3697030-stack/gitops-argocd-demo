@@ -87,7 +87,11 @@ def index():
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok")
+    return jsonify(
+        status="ok",
+        mode="localstack" if os.getenv("AWS_ENDPOINT_URL") else "aws",
+        model=os.getenv("BEDROCK_MODEL_ID", "amazon.titan-text-lite-v1"),
+    )
 
 
 @app.post("/api/chat")
@@ -119,6 +123,13 @@ def chat():
         return jsonify(response=response)
     except Exception as error:
         app.logger.exception("Bedrock invocation failed")
+        if "not yet implemented" in str(error).lower():
+            return jsonify(
+                response="LocalStack mode: model inference is not implemented. "
+                         "The website, API, and Bedrock connection are working, "
+                         "but a real model response requires AWS Bedrock credentials "
+                         "and a supported model."
+            )
         return jsonify(error=str(error)), 502
 
 
