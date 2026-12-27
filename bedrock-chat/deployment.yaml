@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bedrock-chat
+  namespace: gitops-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bedrock-chat
+  template:
+    metadata:
+      labels:
+        app: bedrock-chat
+    spec:
+      containers:
+        - name: bedrock-chat
+          image: bedrock-chat:1.0.0
+          imagePullPolicy: Never
+          env:
+            - name: AWS_DEFAULT_REGION
+              value: us-east-1
+            - name: AWS_ACCESS_KEY_ID
+              value: test
+            - name: AWS_SECRET_ACCESS_KEY
+              value: test
+            - name: AWS_ENDPOINT_URL
+              value: http://localstack:4566
+            - name: BEDROCK_MODEL_ID
+              value: amazon.titan-text-lite-v1
+          ports:
+            - name: http
+              containerPort: 8080
