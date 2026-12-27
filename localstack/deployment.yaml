@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: localstack
+  namespace: gitops-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: localstack
+  template:
+    metadata:
+      labels:
+        app: localstack
+    spec:
+      containers:
+        - name: localstack
+          image: localstack/localstack:4.0.3
+          env:
+            - name: SERVICES
+              value: bedrock,bedrock-runtime
+            - name: AWS_DEFAULT_REGION
+              value: us-east-1
+            - name: EDGE_PORT
+              value: "4566"
+          ports:
+            - name: edge
+              containerPort: 4566
